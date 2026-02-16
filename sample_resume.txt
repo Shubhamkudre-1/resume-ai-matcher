@@ -1,0 +1,4 @@
+Python developer with experience in machine learning and AI.
+Worked on chatbot development using Flask.
+Knowledge of pandas, numpy, scikit-learn.
+Built automation tools and data processing scripts.

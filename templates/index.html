@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Matcher AI</title>
+</head>
+<body>
+    <h2>Resume vs Job Matcher</h2>
+
+    <textarea id="resume" placeholder="Paste Resume"></textarea><br><br>
+    <textarea id="job" placeholder="Paste Job Description"></textarea><br><br>
+
+    <button onclick="checkMatch()">Check Match</button>
+
+    <h3 id="result"></h3>
+
+<script>
+function checkMatch(){
+    fetch("/match",{
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:`resume=${document.getElementById("resume").value}&job=${document.getElementById("job").value}`
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        document.getElementById("result").innerText="Match Score: "+data.score+"%";
+    })
+}
+</script>
+
+</body>
+</html>
